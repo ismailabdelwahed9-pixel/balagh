@@ -1,0 +1,19 @@
+/* Use consistent sizing and typography for the printable documents. */
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1000px;padding:32px;color:#0b1b3d;background:#fff;font-family:Arial,sans-serif;line-height:1.55}
+/* Style the title banner and section headings. */
+header{padding:28px;background:#071a44;color:white;border-bottom:5px solid #d4a537;border-radius:12px}
+header h1{font-size:2.7rem;margin:5px 0;color:#f2cf6b}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+h2{color:#0d2a66;border-bottom:2px solid #d4a537;padding-bottom:6px}
+section{margin:30px 0}
+/* Draw readable tables with alternating row backgrounds. */
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:9px 12px;border:1px solid #dfe5f1;text-align:left;vertical-align:top}
+th{background:#e8eefc}
+tr:nth-child(even){background:#f6f8fc}
+/* Fit UML diagrams to the available page width. */
+img{display:block;width:100%;height:auto;border:1px solid #dfe5f1;border-radius:10px}
+footer{border-top:1px solid #dfe5f1;color:#5b6785;padding-top:12px}
+/* Reduce spacing and keep related content together when printing. */
+@media print{body{padding:0;font-size:10pt}header{background:#fff;color:#071a44;border-radius:0}header h1{color:#071a44}h2{break-after:avoid}tr,.diagram{break-inside:avoid}section{margin:18px 0}}

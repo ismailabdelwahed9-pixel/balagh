@@ -1,0 +1,41 @@
+/* Style the staff portal control in the public navigation. */
+.main-nav .small-link{color:var(--gold2);background:none;border:0;cursor:pointer;font:inherit;padding:8px}
+.auth-error:empty{display:none}
+.auth-error{color:#ba3535;margin-top:10px}
+/* Group the optional location controls and explanation. */
+.location-share{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;display:grid;gap:8px}
+.location-share .text-btn{margin:0;justify-self:start}
+.location-share p{margin:0}
+.location-share #locationMessage{overflow-wrap:anywhere}
+/* Space the link that opens the shared coordinates on a map. */
+.map-link{margin:10px 0;display:inline-flex}
+/* Add spacing and layout rules for the staff dashboard. */
+.staff-page{padding-block:36px 72px}
+.staff-page .dashboard-shell{margin-top:24px}
+.staff-page .dash-menu{border:0;text-align:start;cursor:pointer;width:100%;font:inherit}
+.staff-page .dash-menu.active{background:rgba(242,207,107,.18);color:var(--gold2)}
+.staff-page .dash-main{min-height:500px}
+.staff-page .stat-grid{margin-bottom:22px}
+.staff-page .dash-panel{margin-top:16px}
+.staff-page .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+/* Present individual report fields in readable cards. */
+.detail-grid div{background:var(--bg);padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.detail-grid dt{color:var(--mut);font-size:.8rem}
+.detail-grid dd{margin:0;font-weight:600}
+/* Size the video player within the report detail panel. */
+.evidence-player{display:block;width:100%;max-height:420px;background:#071a44;border-radius:12px;margin:12px 0}
+.staff-page select{padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.staff-page td button{white-space:nowrap}
+.staff-page .panel-heading{gap:12px;flex-wrap:wrap}
+.staff-page .detail-description{white-space:pre-wrap;overflow-wrap:anywhere}
+.site-header .main-nav .small-link{font-weight:700;font-size:.88rem}
+.site-header .staff-nav{display:flex;align-items:center;flex-wrap:wrap}
+/* Keep staff navigation usable on smaller screens. */
+@media(max-width:960px){
+  .staff-header{flex-wrap:wrap}
+  .site-header .staff-nav{position:static;flex-direction:row;inset:auto;max-height:none;overflow:visible;padding:0;border:0;background:transparent}
+  .site-header .staff-nav .btn{width:auto}
+  .site-header .staff-nav>a:not(.btn){padding:8px}
+}
+/* Stack report details in one column on narrow screens. */
+@media(max-width:640px){.staff-page .detail-grid{grid-template-columns:1fr}}

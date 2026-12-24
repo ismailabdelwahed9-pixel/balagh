@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+<!-- Load the page metadata, external styles and JavaScript modules. -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balagh — بلاغ</title>
+  <link rel="stylesheet" href="/css/site.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <script src="/js/api.js" defer="defer"></script>
+  <script src="/js/site.js?v=3" defer="defer"></script>
+  <script src="/js/language.js?v=3" defer="defer"></script>
+</head>
+<body>
+  <!-- Identify the site as an academic prototype. -->
+  <div class="prototype-banner"><span class="pulse"></span> Academic prototype · Not an official government service</div>
+  <!-- Navigation links, language switch and account controls. -->
+  <header class="site-header">
+    <a class="brand" href="#home"><span><strong>Balagh</strong><small>بلاغ · Citizen reporting</small></span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#how">How it works</a><a href="#safety">Safety tips</a><a href="#faq">FAQ</a>
+      <button class="language-btn" id="languageToggle" type="button">عربي / EN</button>
+      <button class="small-link" id="staffLink" type="button">Staff portal</button>
+      <button class="btn btn-outline" id="loginBtn" type="button">Log in</button>
+      <button class="btn btn-gold" id="signupBtn" type="button">Sign up</button>
+      <span class="user-chip" id="userChip" hidden="hidden"><span>Hi, <b id="userName"></b></span><button class="btn btn-outline" id="logoutBtn" type="button">Log out</button></span>
+      <a class="btn nav-cta" href="#report">Submit a report ↗</a>
+    </nav>
+  </header>
+  <!-- Public content starts here. -->
+  <main>
+    <!-- Introduce Balagh and provide shortcuts to reporting and tracking. -->
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A clearer way to report non-emergency incidents</div>
+        <h1 data-ar="تحدث. ابق على اطلاع." data-en="Speak up. Stay informed.">Speak up.<br /><span>Stay informed.</span></h1>
+        <p class="hero-lead">A simple, bilingual reporting experience designed to help people in Egypt submit a non-emergency report and follow its progress.</p>
+        <div class="hero-actions"><a class="btn btn-primary btn-large" href="#report">Start a report →</a><a class="btn btn-outline btn-large" href="#track">▷ Track a report</a></div>
+        <div class="trust-row"><div class="avatar-stack"><span>ب</span><span>EN</span><span>✓</span></div><div><strong>Designed around people</strong><small>Privacy · Clarity · Accountability</small></div></div>
+      </div>
+      <!-- Illustrative phone preview of the reporting interface. -->
+      <div class="hero-art" aria-label="Illustration of the reporting experience">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card float-card-top"><span class="float-icon green">✓</span><span><strong>Report received</strong><small>Your reference is ready</small></span></div>
+        <div class="phone">
+          <div class="phone-top"><span class="phone-brand">Balagh</span><span>•••</span></div>
+          <div class="phone-greeting"><small>WELCOME TO BALAGH</small><h3>How can we help?</h3><p>Choose an action to continue.</p></div>
+          <div class="phone-action active"><span class="action-symbol">＋</span><span><b>Submit a report</b><small>Tell us what happened</small></span><span>↗</span></div>
+          <div class="phone-action"><span class="action-symbol">⌕</span><span><b>Track a report</b><small>Check your latest status</small></span><span>↗</span></div>
+          <div class="phone-notice"><span>ⓘ</span><p><b>Is it an emergency?</b><br />Call the appropriate emergency service.</p></div>
+          <div class="phone-progress"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="float-card float-card-bottom"><span class="float-icon">⌁</span><span><strong>Clear status updates</strong><small>Know what happens next</small></span></div>
+      </div>
+    </section>
+    <!-- Show the emergency notice and contact numbers. -->
+    <section class="emergency-strip" aria-label="Emergency information">
+      <div class="emergency-icon">!</div><div><strong>In immediate danger? Balagh is not an emergency service.</strong><p>Contact the relevant emergency service directly.</p></div>
+      <div class="emergency-numbers"><span><b>122</b><small>Police</small></span><span><b>123</b><small>Ambulance</small></span><span><b>180</b><small>Fire</small></span></div>
+    </section>
+    <!-- Explain the three stages of the reporting process. -->
+    <section class="section-wrap section-space" id="how">
+      <div class="section-heading"><div><span class="eyebrow">A SIMPLE PROCESS</span><h2>From report to resolution,<br /><span>without the guesswork.</span></h2></div><p>Balagh brings reporting and follow-up into one guided experience.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-top"><span class="step-number">01</span><span class="step-icon">↗</span></div><h3>Tell us what happened</h3><p>Choose a category, add the incident details, and attach a video if available.</p><div class="step-line"><span></span></div></article>
+        <article class="step-card"><div class="step-top"><span class="step-number">02</span><span class="step-icon">◎</span></div><h3>Receive a reference</h3><p>Review your information and receive a unique tracking reference.</p><div class="step-line"><span></span></div></article>
+        <article class="step-card"><div class="step-top"><span class="step-number">03</span><span class="step-icon">⌁</span></div><h3>Follow the progress</h3><p>Use your reference to view the latest status updates.</p><div class="step-line"><span></span></div></article>
+      </div>
+    </section>
+    <!-- The reporting wizard collects and reviews incident information. -->
+    <section class="report-section" id="report">
+      <div class="section-wrap report-layout">
+        <div class="report-intro"><span class="eyebrow light-eyebrow">SUBMIT A REPORT</span><h2>Start with what<br />you know.</h2><p>Use this guided form to submit a fictional non-emergency incident for the academic project.</p>
+          <div class="privacy-points"><div><span>✓</span><p><b>Guided form</b><small>Clear prompts at each step</small></p></div><div><span>✓</span><p><b>Evidence optional</b><small>Attach a short video if available</small></p></div><div><span>✓</span><p><b>Tracking reference</b><small>Check the status of your report</small></p></div></div>
+          <div class="demo-warning"><b>Prototype notice</b><p>Reports are saved to this project's database. Use fictional information and sample videos only. This project is not connected to authorities.</p></div>
+        </div>
+        <div class="form-panel">
+          <div id="formArea">
+            <div class="form-progress"><div class="progress-label"><span id="stepLabel">STEP 1 OF 3</span><span id="progressPercent">33%</span></div><div class="progress-track"><span id="progressBar"></span></div></div>
+            <!-- Submit text fields and an optional video as multipart form data. -->
+            <form id="reportForm" enctype="multipart/form-data" novalidate="novalidate">
+              <!-- Step one collects the category and incident date. -->
+              <div class="form-step active" data-step="1">
+                <h3>What happened?</h3><p class="form-subtitle">Choose the category that best describes the incident.</p>
+                <label for="category">Incident category *</label>
+                <select id="category" name="Category" required="required"><option value="">Select a category</option><option>Theft or stolen property</option><option>Fraud or scam</option><option>Online scam / cybercrime</option><option>Harassment</option><option>Vandalism</option><option>Suspicious activity</option><option>Other non-emergency incident</option></select>
+                <label for="incidentDate">Date of incident *</label><input type="date" id="incidentDate" name="IncidentDate" required="required" />
+                <div class="form-actions"><span class="muted-note">Fields marked * are required</span><button type="button" class="btn btn-primary" id="next1">Continue →</button></div>
+              </div>
+              <!-- Step two collects the general location, optional coordinates and evidence. -->
+              <div class="form-step" data-step="2">
+                <h3>Incident details</h3><p class="form-subtitle">Share the basic details. Avoid unnecessary personal information.</p>
+                <label for="governorate">Governorate *</label><select id="governorate" name="Governorate" required="required"><option value="">Choose governorate</option><option>Cairo</option><option>Alexandria</option><option>Giza</option><option>Qalyubia</option><option>Other</option></select>
+                <label for="location">Area or general location *</label><input id="location" name="Location" type="text" placeholder="e.g. neighbourhood or landmark" maxlength="120" required="required" />
+                <!-- Ask for location only when the user chooses to share it. -->
+                <div class="location-share">
+                  <button type="button" class="btn btn-outline" id="shareLocation">Use my current location</button>
+                  <p class="muted-note">Optional. If you choose to share, your coordinates will be sent to the admin with this report.</p>
+                  <p id="locationMessage" role="status" aria-live="polite"></p>
+                  <button type="button" class="text-btn" id="removeLocation" hidden="hidden">Remove shared location</button>
+                </div>
+                <label for="description">What happened? <span class="opt">(optional)</span></label><textarea id="description" name="Description" rows="4" maxlength="1200" placeholder="Describe the incident in your own words"></textarea>
+                <label for="videoInput" class="video-label">Video evidence <span class="opt">(optional)</span></label>
+                <!-- Select, preview or remove an optional video file. -->
+                <div class="video-drop">
+                  <input type="file" id="videoInput" name="Video" class="video-input" accept=".mp4,.mov,.webm,video/*" />
+                  <label for="videoInput" class="video-pick">Choose or record a video</label><small class="video-hint">MP4, MOV or WebM · up to 50 MB</small>
+                  <div class="video-box" id="videoBox" hidden="hidden"><video id="videoPreview" controls="controls" playsinline="playsinline" preload="metadata"></video><div class="video-row"><span id="videoMeta"></span><button type="button" class="text-btn" id="videoRemove">Remove video</button></div></div>
+                  <p class="auth-error" id="videoError" role="alert"></p><button class="text-btn" id="discardInvalid" type="button" hidden="hidden">Continue without video</button><small class="video-hint">The video will be available to the project admin.</small>
+                </div>
+                <div class="form-actions"><button type="button" class="btn btn-outline" id="back2">← Back</button><button type="button" class="btn btn-primary" id="next2">Continue →</button></div>
+              </div>
+              <!-- Step three reviews the report and selects anonymous or registered submission. -->
+              <div class="form-step" data-step="3">
+                <h3>Review your report</h3><p class="form-subtitle">Choose how to submit and check your details.</p>
+                <div class="choice-card"><label class="radio-label"><input type="radio" name="reporterMode" value="anonymous" checked="checked" /><span><b>Submit anonymously</b><small>Your account is not linked to this report.</small></span></label></div>
+                <div class="choice-card"><label class="radio-label"><input type="radio" name="reporterMode" value="registered" /><span><b>Submit as a registered citizen</b><small>Log in first to link your account.</small></span></label></div>
+                <div class="review-box" id="reviewBox"></div>
+                <div class="form-actions"><button type="button" class="btn btn-outline" id="back3">← Back</button><button type="submit" class="btn btn-primary" id="submitReport">Submit report →</button></div>
+              </div>
+              <p id="reportError" class="auth-error" role="alert"></p>
+            </form>
+          </div>
+          <!-- Show the reference returned after the report is saved. -->
+          <div class="success-panel" id="successPanel" hidden="hidden"><div class="success-mark">✓</div><span class="eyebrow">SUBMISSION COMPLETE</span><h3>Your reference is ready.</h3><p>Save this reference to track your report.</p><div class="reference-box"><small>TRACKING REFERENCE</small><strong id="generatedReference"></strong><button type="button" id="copyReference" class="copy-btn">Copy reference</button></div><button type="button" class="btn btn-primary btn-block" id="trackThisReport">View status →</button><button type="button" class="text-btn" id="newReport">Start another report</button></div>
+        </div>
+      </div>
+    </section>
+    <!-- Look up the status timeline using a report reference. -->
+    <section class="section-wrap section-space track-section" id="track">
+      <div class="section-heading"><div><span class="eyebrow">REPORT TRACKING</span><h2>Every step, made<br /><span>easier to understand.</span></h2></div><p>Enter your tracking reference to see the latest status.</p></div>
+      <div class="tracking-card">
+        <form class="tracking-search" id="trackForm"><div class="tracking-search-icon">⌕</div><div class="tracking-input-wrap"><label for="trackingInput">Tracking reference</label><input id="trackingInput" placeholder="e.g. BLG-0123456789ABCDEF" required="required" /></div><button class="btn btn-primary" type="submit">Check status →</button></form>
+        <p class="tracking-hint" id="trackingHint" role="status">Use the reference received after submitting a report.</p>
+        <div class="tracking-result" id="trackingResult" hidden="hidden"><div class="case-header"><div><span class="case-tag">YOUR REPORT</span><h3 id="caseTitle"></h3><p id="caseRef"></p></div><span class="status-pill" id="caseStatus"></span></div><div class="timeline" id="timeline"></div></div>
+      </div>
+    </section>
+    <!-- Provide general guidance for non-emergency reporting. -->
+    <section class="section-wrap section-space" id="safety">
+      <div class="section-heading"><div><span class="eyebrow">SAFETY FIRST</span><h2>Helpful guidance,<br /><span>without the confusion.</span></h2></div></div>
+      <div class="safety-grid"><article class="safety-card"><span class="safety-icon">!</span><h3>For urgent danger</h3><p>Contact the relevant emergency service immediately.</p></article><article class="safety-card"><span class="safety-icon">⌑</span><h3>Keep useful information</h3><p>Record dates and general locations only when it is safe to do so.</p></article><article class="safety-card"><span class="safety-icon">♧</span><h3>Protect your privacy</h3><p>Use fictional information and sample videos in this academic project.</p></article></div>
+    </section>
+    <!-- Answers can be expanded using the details elements. -->
+    <section class="faq-section" id="faq"><div class="section-wrap faq-layout"><div><span class="eyebrow">GOOD TO KNOW</span><h2>Frequently asked<br /><span>questions.</span></h2></div><div class="faq-list">
+      <details open="open"><summary>Is Balagh an official government service?</summary><p>No. This is an academic prototype and is not connected to government systems.</p></details>
+      <details><summary>Can I report an emergency here?</summary><p>No. Contact the appropriate emergency service directly.</p></details>
+      <details><summary>Can a report be anonymous?</summary><p>Yes. Choose anonymous submission during review.</p></details>
+      <details><summary>Who can see an attached video?</summary><p>The project administrator can view the video with the report details in the staff portal.</p></details>
+    </div></div></section>
+    <!-- Provide a final shortcut back to the reporting form. -->
+    <section class="closing-cta"><div class="section-wrap closing-inner"><div><span class="eyebrow light-eyebrow">BALAGH · بلاغ</span><h2>A more understandable<br />reporting journey.</h2><p>Explore the academic reporting prototype.</p></div><div class="closing-actions"><a class="btn btn-white btn-large" href="#report">Try the report ↗</a><a class="closing-link" href="#home">Back to top ↑</a></div><div class="closing-orb"></div></div></section>
+  </main>
+  <!-- Display the project identity at the bottom of the page. -->
+  <footer class="site-footer"><div class="section-wrap footer-main"><a class="brand" href="#home"><span><strong>Balagh</strong><small>بلاغ · Citizen reporting</small></span></a><p>Academic prototype · CNC111</p></div></footer>
+  <!-- The account dialog is hidden until login or signup is selected. -->
+  <div class="auth-overlay" id="authOverlay" hidden="hidden">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="auth-close" id="authClose" type="button" aria-label="Close">×</button>
+      <aside class="auth-side"><h3>Balagh · بلاغ</h3><p>Citizen reporting portal</p></aside>
+      <div class="auth-main">
+        <div class="auth-tabs"><button type="button" id="tabLogin">Log in</button><button type="button" id="tabSignup">Sign up</button></div>
+        <!-- Login sends the email and password to the account endpoint. -->
+        <form class="auth-form active" id="loginForm"><h3 id="authTitle">Welcome back</h3><p class="auth-sub">Log in to continue.</p><label for="loginEmail">Email</label><input type="email" id="loginEmail" required="required" /><label for="loginPassword">Password</label><input type="password" id="loginPassword" required="required" /><p class="auth-error" id="loginError" role="alert"></p><button type="submit" class="btn btn-gold">Log in</button></form>
+        <!-- Signup collects a name, email and matching passwords. -->
+        <form class="auth-form" id="signupForm"><h3>Create your account</h3><p class="auth-sub">Use fictional account details for the project.</p><label for="signupName">Full name</label><input id="signupName" required="required" minlength="2" maxlength="80" /><label for="signupEmail">Email</label><input type="email" id="signupEmail" required="required" /><label for="signupPassword">Password</label><input type="password" id="signupPassword" minlength="8" maxlength="128" required="required" /><label for="signupConfirm">Confirm password</label><input type="password" id="signupConfirm" required="required" /><p class="auth-error" id="signupError" role="alert"></p><button type="submit" class="btn btn-gold">Create account</button></form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

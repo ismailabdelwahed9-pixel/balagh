@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Balagh Project Documentation</title><link rel="stylesheet" href="document.css" /></head>
+<body>
+  <header><p class="eyebrow">CNC111 · Network and Web Programming · Phase II</p><h1>Balagh — بلاغ</h1><p>Project documentation · Non-emergency incident reporting</p></header>
+  <main>
+    <!-- Introduce the application and its academic scope. -->
+    <section><h2>1. Project overview</h2>
+      <p>Balagh is an academic web application that helps citizens submit fictional non-emergency incidents and follow their progress. An administrator reviews each report, views its attached video when present, and updates its status. The application stores records in SQLite and videos in a local folder.</p>
+      <p>The prototype is independent of government systems. It should be demonstrated with fictional information and sample media.</p>
+    </section>
+    <!-- List the people who use, maintain or assess the project. -->
+    <section><h2>2. Stakeholders</h2>
+      <table><thead><tr><th>Stakeholder</th><th>Interest and role</th></tr></thead><tbody>
+        <tr><td>Citizen</td><td>Submits a report, optionally attaches a video and checks its status using a reference.</td></tr>
+        <tr><td>Administrator</td><td>Reviews report details and videos, filters reports and updates their status.</td></tr>
+        <tr><td>Project team</td><td>Maintains the application, database and documentation.</td></tr>
+        <tr><td>Teaching staff</td><td>Evaluates the implementation and its alignment with the course rubric.</td></tr>
+      </tbody></table>
+    </section>
+    <!-- Match each user-facing requirement to its implementation. -->
+    <section><h2>3. Functional requirements</h2>
+      <table><thead><tr><th>ID</th><th>Requirement</th><th>Implementation</th></tr></thead><tbody>
+        <tr><td>F01</td><td>Provide a guided incident form.</td><td>Three steps collect category, date, governorate, location, description and reporter preference.</td></tr>
+        <tr><td>F02</td><td>Accept an optional video.</td><td>Preview and remove a selected MP4, MOV or WebM file up to 50 MB before submission.</td></tr>
+        <tr><td>F03</td><td>Save and identify each report.</td><td>SQLite stores the report and a generated tracking reference. Video metadata links to the stored file.</td></tr>
+        <tr><td>F04</td><td>Track a report.</td><td>A reference retrieves the category, current status and status history.</td></tr>
+        <tr><td>F05</td><td>Support citizen accounts.</td><td>Registration, login and logout allow registered or anonymous submission.</td></tr>
+        <tr><td>F06</td><td>Provide an administrator dashboard.</td><td>Authorized staff view counts, filter reports and open incident details with a video player.</td></tr>
+        <tr><td>F07</td><td>Update report status.</td><td>The administrator saves a status and the application records a timestamped event.</td></tr>
+        <tr><td>F08</td><td>Validate input.</td><td>Browser checks guide entry. C# validates required fields, dates, allowed choices, lengths and video size and extension.</td></tr>
+        <tr><td>F09</td><td>Exchange data without a full page reload.</td><td>JavaScript fetches JSON for account, tracking and staff operations. Report submission uses multipart form data for the video.</td></tr>
+        <tr><td>F10</td><td>Offer English and Arabic interface labels.</td><td>The citizen and admin pages switch labels and reading direction. The language preference is retained between pages. Submitted text remains unchanged.</td></tr>
+        <tr><td>F11</td><td>Allow optional location sharing.</td><td>With browser permission, the citizen can attach current coordinates and estimated accuracy. The admin can view them with the report and optionally open the coordinates in OpenStreetMap.</td></tr>
+      </tbody></table>
+    </section>
+    <!-- Describe qualities such as usability and maintainability. -->
+    <section><h2>4. Non-functional requirements</h2>
+      <table><thead><tr><th>ID</th><th>Requirement</th><th>Approach</th></tr></thead><tbody>
+        <tr><td>N01</td><td>Usability</td><td>Guided steps, clear labels, progress indicators and status messages.</td></tr>
+        <tr><td>N02</td><td>Responsive layout</td><td>CSS grid and media queries adapt public and staff layouts to smaller screens.</td></tr>
+        <tr><td>N03</td><td>Maintainability</td><td>Separate controllers, models, data access, CSS and JavaScript modules.</td></tr>
+        <tr><td>N04</td><td>Persistence</td><td>SQLite and the video directory retain reports across application restarts.</td></tr>
+        <tr><td>N05</td><td>Browser compatibility</td><td>Uses standard HTML, CSS, JavaScript and the native video player. Verify playback in the target browsers with supported codecs.</td></tr>
+        <tr><td>N06</td><td>Privacy in the prototype</td><td>Anonymous submissions omit the account link. Staff access is required to retrieve report details and videos. Use fictional data.</td></tr>
+      </tbody></table>
+    </section>
+    <!-- Embed the SVG diagrams so they also appear in printed documentation. -->
+    <section class="diagram"><h2>5. UML use case diagram</h2>
+      <img src="use-cases.svg" alt="Citizen submits and tracks reports; administrator reviews reports and updates status." />
+      <p>Citizens can submit and track reports. Administrators review incident details and videos and update the status.</p>
+    </section>
+    <section class="diagram"><h2>6. UML sequence diagram</h2>
+      <img src="sequence.svg" alt="Submission and admin review sequence across browser, controller and database." />
+      <p>The browser sends report details and an optional video. The controller saves the record and returns a reference. The administrator later retrieves the report and video.</p>
+    </section>
+    <section class="diagram"><h2>7. UML class diagram</h2>
+      <img src="classes.svg" alt="Controllers use ReportDatabase, which uses the SQLite adapter." />
+      <p>Controllers handle HTTP requests. The data layer manages SQLite operations, and input models describe the data accepted by the application.</p>
+    </section>
+    <!-- Summarize the tables and their logical relationships. -->
+    <section><h2>8. Database design</h2>
+      <table><thead><tr><th>Table</th><th>Key fields</th><th>Purpose</th></tr></thead><tbody>
+        <tr><td>accounts</td><td>id, name, email, password_hash, role</td><td>Citizen and administrator accounts.</td></tr>
+        <tr><td>reports</td><td>id, reference, category, incident_date, governorate, location, description, account_id, status, created, video_name, video_file, video_type, latitude, longitude, location_accuracy</td><td>Incident details, optional video metadata and optional shared coordinates.</td></tr>
+        <tr><td>status_events</td><td>id, report_id, status, created</td><td>Chronological status history for each report.</td></tr>
+      </tbody></table>
+      <p>One account may be linked to many reports. An anonymous report has no account ID. One report may have many status events. Relationships are maintained by application operations. Video bytes are stored in the local videos directory.</p>
+    </section>
+    <!-- Separate automated API checks from manual browser checks. -->
+    <section><h2>9. Testing</h2>
+      <table><thead><tr><th>Test</th><th>Expected result</th><th>Method</th></tr></thead><tbody>
+        <tr><td>T01 · Required fields</td><td>The form requests missing values.</td><td>Manual browser check</td></tr>
+        <tr><td>T02 · Video submission</td><td>The report receives a reference and the administrator receives the same video and details.</td><td>API round-trip tested with sample bytes. Check playback with a real video.</td></tr>
+        <tr><td>T03 · Staff access</td><td>Anonymous requests to staff data are rejected.</td><td>API test passed</td></tr>
+        <tr><td>T04 · Status tracking</td><td>A saved status appears in the tracking history.</td><td>API test passed</td></tr>
+        <tr><td>T05 · Account creation</td><td>A citizen can register, log in and link a report.</td><td>Manual browser check</td></tr>
+        <tr><td>T06 · Responsive and language views</td><td>Layouts remain usable on desktop and mobile, with Arabic right-to-left labels.</td><td>Manual browser check</td></tr>
+      </tbody></table>
+    </section>
+    <!-- Map the course marks to the project evidence. -->
+    <section><h2>10. Phase II rubric mapping</h2>
+      <table><thead><tr><th>Area</th><th>Evidence</th><th>Marks</th></tr></thead><tbody>
+        <tr><td>HTML</td><td>Well-formed HTML5 with XHTML-style syntax, semantic elements and separate presentation.</td><td>2</td></tr>
+        <tr><td>CSS</td><td>External stylesheets, responsive media queries and class, ID and element selectors.</td><td>2</td></tr>
+        <tr><td>JavaScript</td><td>External scripts with reusable functions for steps, requests and dashboard rendering.</td><td>2</td></tr>
+        <tr><td>Validation</td><td>Browser form validation and C# input validation with messages.</td><td>2</td></tr>
+        <tr><td>JSON AJAX</td><td>Fetch requests and JSON serialization and parsing for tracking, accounts and staff actions.</td><td>1</td></tr>
+        <tr><td>ASP.NET</td><td>ASP.NET Core controllers and C# application logic.</td><td>5</td></tr>
+        <tr><td>Database</td><td>SQLite tables for accounts, reports and status events.</td><td>5</td></tr>
+        <tr><td>Functionality</td><td>Submission, video attachment, tracking, account and staff workflows.</td><td>2</td></tr>
+        <tr><td>UX and design</td><td>Original navy-and-gold styling, responsive layouts and language switching on both portals.</td><td>2</td></tr>
+        <tr><td>Documentation</td><td>Stakeholders, functional and non-functional requirements, UML and testing.</td><td>2</td></tr>
+      </tbody></table>
+      <p>The course assessor determines the final grade. The pages were checked for XML well-formedness. A formal W3C validator result and multi-browser testing remain to be confirmed.</p>
+    </section>
+  </main>
+  <footer>Balagh · CNC111 academic prototype</footer>
+</body></html>

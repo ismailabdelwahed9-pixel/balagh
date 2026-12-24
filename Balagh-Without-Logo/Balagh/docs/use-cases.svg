@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-label="Balagh use case diagram">
+  <!-- Draw the system boundary and the use case ovals. -->
+  <rect width="800" height="330" fill="#f6f8fc"/>
+  <rect x="185" y="20" width="430" height="290" rx="10" fill="#fff" stroke="#0d2a66" stroke-width="2"/>
+  <g font-family="Arial,sans-serif" fill="#0b1b3d" font-size="15" text-anchor="middle">
+    <text x="400" y="44" font-weight="bold">Balagh system</text>
+    <g stroke="#5b6785" stroke-width="1.5" fill="none">
+      <path d="M106 148 L290 85 M106 148 L290 135 M106 148 L290 185"/>
+      <path d="M694 148 L510 185 M694 148 L510 235 M694 148 L510 280"/>
+    </g>
+    <g fill="#e8eefc" stroke="#1d4fb8">
+      <ellipse cx="400" cy="85" rx="110" ry="19"/><ellipse cx="400" cy="135" rx="110" ry="19"/>
+      <ellipse cx="400" cy="185" rx="110" ry="19"/><ellipse cx="400" cy="235" rx="110" ry="19"/>
+      <ellipse cx="400" cy="280" rx="110" ry="19"/>
+    </g>
+    <text x="400" y="90">Submit report</text><text x="400" y="140">Track report</text>
+    <text x="400" y="190">Review report</text><text x="400" y="240">Play video</text><text x="400" y="285">Update status</text>
+    <!-- Draw the citizen and administrator actors. -->
+    <g stroke="#071a44" stroke-width="2" fill="none">
+      <circle cx="90" cy="112" r="12"/><path d="M90 124 V156 M69 137 H111 M90 156 L72 180 M90 156 L108 180"/>
+      <circle cx="710" cy="112" r="12"/><path d="M710 124 V156 M689 137 H731 M710 156 L692 180 M710 156 L728 180"/>
+    </g>
+    <text x="90" y="204">Citizen</text><text x="710" y="204">Administrator</text>
+  </g>
+</svg>

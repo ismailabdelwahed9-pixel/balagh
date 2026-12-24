@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+<!-- Load dashboard styles and scripts. -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staff portal · Balagh</title>
+  <link rel="stylesheet" href="/css/site.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <script src="/js/api.js" defer="defer"></script>
+  <script src="/js/language.js?v=3" defer="defer"></script>
+  <script src="/js/staff.js" defer="defer"></script>
+</head>
+<body>
+  <div class="prototype-banner"><span class="pulse"></span> Academic prototype · Staff portal</div>
+  <!-- Provide navigation, language switching and logout. -->
+  <header class="site-header staff-header"><a class="brand" href="/"><span><strong>Balagh</strong><small>بلاغ · Staff portal</small></span></a><nav class="main-nav staff-nav"><a href="/">Citizen portal</a><button class="language-btn" id="languageToggle" type="button">عربي / EN</button><button class="btn btn-outline" id="staffLogout" type="button">Log out</button></nav></header>
+  <!-- The dashboard content is available to administrators. -->
+  <main class="section-wrap staff-page">
+    <span class="eyebrow">STAFF WORKSPACE</span><h1>Incident dashboard.</h1>
+    <p>Review submitted incidents, watch attached videos and update report status.</p>
+    <div class="dashboard-shell">
+      <!-- Sidebar controls for the report list and refresh action. -->
+      <aside class="dash-sidebar">
+        <div class="dash-brand">Balagh <small>STAFF PORTAL</small></div>
+        <button class="dash-menu active" type="button" id="showReports">▤ <span>Reports</span></button>
+        <button class="dash-menu" type="button" id="refreshReports">↻ <span>Refresh</span></button>
+        <div class="dash-user"><span class="user-avatar">AD</span><span><b id="staffName">Admin</b><small>Administrator</small></span></div>
+      </aside>
+      <!-- The main panel contains counters, the list and report details. -->
+      <div class="dash-main">
+        <div class="dash-top"><div><small>ADMINISTRATOR</small><h3>Report overview</h3><p>Live data from the project database.</p></div><span class="demo-chip">ACADEMIC DATA</span></div>
+        <!-- JavaScript fills these counters from the report list. -->
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-label">Total reports</span><strong id="totalCount">0</strong><small>All reports</small></div>
+          <div class="stat-card"><span class="stat-label">New reports</span><strong id="newCount">0</strong><small>Awaiting review</small></div>
+          <div class="stat-card"><span class="stat-label">In progress</span><strong id="progressCount">0</strong><small>Active review</small></div>
+          <div class="stat-card"><span class="stat-label">With video</span><strong id="videoCount">0</strong><small>Attached evidence</small></div>
+        </div>
+        <p id="staffMessage" class="auth-error" role="status"></p>
+        <!-- The table is populated from the staff reports endpoint. -->
+        <section class="dash-panel" id="reportList">
+          <div class="panel-heading"><div><h4>Incident reports</h4><p>Select a report to view its details.</p></div><label for="statusFilter">Filter <select id="statusFilter"><option value="">All statuses</option><option>Submitted</option><option>Under Review</option><option>Assigned</option><option>Action Taken</option><option>Closed</option></select></label></div>
+          <div class="table-scroll"><table><thead><tr><th>Reference</th><th>Category</th><th>Date</th><th>Status</th><th>Details</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+          <p id="emptyReports" hidden="hidden">No matching reports yet.</p>
+        </section>
+        <!-- The selected report appears here with its details and attachments. -->
+        <section class="dash-panel" id="reportDetail" hidden="hidden">
+          <div class="panel-heading"><div><span class="eyebrow">INCIDENT DETAILS</span><h4 id="detailTitle"></h4><p id="detailRef"></p></div></div>
+          <dl class="detail-grid" id="detailFields"></dl>
+          <!-- Show shared coordinates and an optional link to OpenStreetMap. -->
+          <div id="sharedLocationArea" hidden="hidden">
+            <h4>Shared coordinates</h4><p id="sharedCoordinates"></p><p id="sharedAccuracy"></p>
+            <a class="btn btn-outline map-link" id="mapLink" target="_blank" rel="noopener noreferrer">Open in OpenStreetMap</a>
+            <p class="muted-note">Opening the map shares these coordinates with OpenStreetMap.</p>
+          </div>
+          <h4>Description</h4><p class="detail-description" id="detailDescription"></p>
+          <!-- Display the attached video using the browser's native player. -->
+          <div id="evidenceArea"><h4>Video evidence</h4><p id="videoName"></p><video class="evidence-player" id="staffVideo" controls="controls" playsinline="playsinline" preload="metadata"></video></div>
+          <p id="noVideo">No video attached.</p>
+          <!-- Save the selected status through the staff endpoint. -->
+          <form id="statusForm"><label for="detailStatus">Report status</label><select id="detailStatus"><option>Submitted</option><option>Under Review</option><option>Assigned</option><option>Action Taken</option><option>Closed</option></select> <button type="submit" class="btn btn-primary">Save status</button></form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="section-wrap footer-main"><span>Balagh · بلاغ</span><span>Academic prototype · CNC111</span></div></footer>
+</body>
+</html>

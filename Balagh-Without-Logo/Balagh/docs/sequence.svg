@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 385" role="img" aria-label="Report submission sequence diagram">
+  <!-- Define an arrowhead reused by the message arrows. -->
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#1d4fb8"/></marker></defs>
+  <rect width="800" height="385" fill="#f6f8fc"/>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#0b1b3d" text-anchor="middle">
+    <g fill="#e8eefc" stroke="#1d4fb8"><rect x="20" y="15" width="145" height="38" rx="5"/><rect x="212" y="15" width="165" height="38" rx="5"/><rect x="427" y="15" width="155" height="38" rx="5"/><rect x="636" y="15" width="145" height="38" rx="5"/></g>
+    <text x="92" y="39">Citizen browser</text><text x="294" y="39">ReportsController</text><text x="504" y="39">ReportDatabase</text><text x="708" y="39">SQLite / files</text>
+    <!-- Vertical lifelines show the participants over time. -->
+    <g stroke="#5b6785" stroke-dasharray="5 5"><path d="M92 53 V365 M294 53 V365 M504 53 V365 M708 53 V365"/></g>
+    <!-- Horizontal arrows show requests and dashed return messages. -->
+    <g stroke="#1d4fb8" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M92 90 H294"/><path d="M294 145 H504"/><path d="M504 200 H708"/>
+      <path d="M708 255 H504" stroke-dasharray="5 4"/><path d="M504 300 H294" stroke-dasharray="5 4"/><path d="M294 345 H92" stroke-dasharray="5 4"/>
+    </g>
+    <text x="193" y="82">Submit details and video</text><text x="399" y="137">Create report</text>
+    <text x="606" y="192">Store record</text><text x="606" y="247">Record saved</text>
+    <text x="399" y="292">Reference</text><text x="193" y="337">Return reference</text>
+  </g>
+</svg>

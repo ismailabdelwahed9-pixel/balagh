@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Build an ASP.NET Core web application targeting .NET 8. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- Include the staff page when publishing the application. -->
+  <ItemGroup>
+    <Content Include="Views/staff.html" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" role="img" aria-label="Application class diagram">
+  <!-- Define the arrowhead used for class dependencies. -->
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#1d4fb8"/></marker></defs>
+  <rect width="800" height="365" fill="#f6f8fc"/>
+  <!-- Draw class boxes and their heading dividers. -->
+  <g stroke="#1d4fb8" fill="white">
+    <rect x="15" y="15" width="240" height="104" rx="4"/><rect x="280" y="15" width="240" height="104" rx="4"/><rect x="545" y="15" width="240" height="104" rx="4"/>
+    <rect x="280" y="165" width="240" height="105" rx="4"/><rect x="280" y="310" width="240" height="43" rx="4"/>
+    <path d="M15 47 H255 M280 47 H520 M545 47 H785 M280 197 H520"/>
+  </g>
+  <g font-family="Arial,sans-serif" fill="#0b1b3d" font-size="14">
+    <g font-weight="bold" text-anchor="middle"><text x="135" y="36">AccountController</text><text x="400" y="36">ReportsController</text><text x="665" y="36">StaffController</text><text x="400" y="187">ReportDatabase</text><text x="400" y="336">Sqlite</text></g>
+    <text x="28" y="69">+ Register()</text><text x="28" y="90">+ Login() / Logout()</text>
+    <text x="293" y="69">+ Submit(ReportInput)</text><text x="293" y="90">+ Track(reference)</text>
+    <text x="558" y="69">+ Reports() / Video()</text><text x="558" y="90">+ Update(status)</text>
+    <text x="293" y="218">+ CreateReport()</text><text x="293" y="239">+ Report() / UpdateStatus()</text><text x="293" y="260">+ FindAccount() / Events()</text>
+  </g>
+  <!-- Connect controllers to the database layer and the SQLite adapter. -->
+  <g fill="none" stroke="#1d4fb8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)">
+    <path d="M135 119 L310 165"/><path d="M400 119 V165"/><path d="M665 119 L490 165"/><path d="M400 270 V310"/>
+  </g>
+</svg>
